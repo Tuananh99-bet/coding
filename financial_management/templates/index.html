@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Financial Management</h1>
+<p class="text-secondary">Chọn một tính năng từ thanh menu để bắt đầu.</p>
+<div class="list-group">
+  <a class="list-group-item list-group-item-action" href="{{ url_for('statistics') }}">1. Thống kê chi tiêu theo nhóm </a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('balance') }}">2. Tính toán thu chi và số dư </a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('budgets_page') }}">3. Lập kế hoạch chi tiêu</a>
+  <a class="list-group-item list-group-item-action" href="{{ url_for('reminders_page') }}">4. Nhắc nhở thanh toán</a>
+</div>
+{% endblock %}

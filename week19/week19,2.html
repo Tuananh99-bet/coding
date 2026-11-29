@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Chat</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0d6efd, #4f46e5);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #0d6efd;
+            color: white;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .chat-body {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+        }
+
+        .user-message {
+            text-align: right;
+        }
+
+        .user-message span {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .ai-message span {
+            background: #e9ecef;
+            color: black;
+        }
+
+        .message span {
+            display: inline-block;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 75%;
+        }
+
+        .chat-footer {
+            padding: 15px;
+            background: white;
+        }
+
+        .feature-card {
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">AI Career Chat</h1>
+        <p class="lead">
+            Trợ lý AI giúp bạn khám phá nghề nghiệp phù hợp, định hướng tương lai
+            và phát triển kỹ năng chuyên môn.
+        </p>
+        <a href="#chat" class="btn btn-light btn-lg mt-3">
+            Bắt đầu tư vấn ngay
+        </a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Tính năng nổi bật</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <h4>🎯 Tư vấn nghề nghiệp</h4>
+                        <p>
+                            AI phân tích sở thích, kỹ năng và mục tiêu của bạn
+                            để đề xuất ngành nghề phù hợp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <h4>📚 Lộ trình học tập</h4>
+                        <p>
+                            Gợi ý khóa học, chứng chỉ và kỹ năng cần thiết
+                            cho từng nghề nghiệp.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body text-center">
+                        <h4>💼 Chuẩn bị phỏng vấn</h4>
+                        <p>
+                            AI hỗ trợ luyện phỏng vấn và tối ưu CV
+                            để tăng cơ hội việc làm.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CHAT SECTION -->
+<section id="chat" class="pb-5">
+    <div class="container">
+
+        <div class="chat-container">
+
+            <div class="chat-header">
+                🤖 AI Career Assistant
+            </div>
+
+            <div class="chat-body" id="chatBody">
+
+                <div class="message ai-message">
+                    <span>
+                        Xin chào! Tôi là AI Career Assistant.
+                        Tôi có thể giúp bạn tìm nghề nghiệp phù hợp.
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="chat-footer">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="userInput"
+                        placeholder="Nhập câu hỏi về nghề nghiệp..."
+                    >
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="sendMessage()">
+                        Gửi
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+</body>
+</html>

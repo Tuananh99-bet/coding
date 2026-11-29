@@ -1,0 +1,4 @@
+body { background: #f5f7fb; }
+.card { border: 1px solid #e3e7ee; border-radius: 12px; }
+.amount-edit { min-width: 100px; max-width: 135px; }
+.table { font-size: 14px; }

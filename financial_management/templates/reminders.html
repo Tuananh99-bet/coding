@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3 mb-3">4. Nhắc nhở thanh toán</h1>
+<div class="card p-3">
+  <form method="post" action="{{ url_for('add_reminder') }}" class="row g-3 mb-4">
+    <div class="col-md-4"><label class="form-label">Tên hóa đơn</label><input name="title" class="form-control" placeholder="Ví dụ: Tiền điện" required></div>
+    <div class="col-md-4"><label class="form-label">Ngày đến hạn</label><input type="date" name="deadline" class="form-control" required></div>
+    <div class="col-md-4"><label class="form-label">Số tiền (VND)</label><input type="number" min="0" step="1000" name="amount" class="form-control" required></div>
+    <div class="col-12"><button class="btn btn-primary">Thêm nhắc nhở</button></div>
+  </form>
+  <h2 class="h5">Các hóa đơn cần thanh toán</h2>
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead><tr><th>Hóa đơn</th><th>Hạn</th><th>Số tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+      <tbody>
+      {% for r in reminders %}
+        <tr>
+          <td>{{ r.title }}</td><td>{{ r.deadline }}</td><td>{{ '{:,.0f}'.format(r.amount or 0) }} đ</td>
+          <td>
+            {% if r.deadline < today %}<span class="badge text-bg-danger">Quá hạn</span>
+            {% elif r.deadline <= soon %}<span class="badge text-bg-warning">Sắp đến hạn</span>
+            {% else %}<span class="badge text-bg-secondary">Chưa đến hạn</span>{% endif %}
+          </td>
+          <td><form method="post" action="{{ url_for('delete_reminder', reminder_id=r.reminder_id) }}" onsubmit="return confirm('Xóa nhắc nhở này?')"><button class="btn btn-outline-danger btn-sm">Xóa</button></form></td>
+        </tr>
+      {% else %}<tr><td colspan="5" class="text-secondary">Chưa có nhắc nhở.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

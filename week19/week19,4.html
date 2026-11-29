@@ -1,0 +1,306 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Path Roadmap</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#f4f7fc;
+    font-family:Arial,sans-serif;
+}
+
+.hero{
+    background:linear-gradient(135deg,#0d6efd,#6610f2);
+    color:white;
+    padding:80px 0;
+}
+
+.roadmap-card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.roadmap-card:hover{
+    transform:translateY(-5px);
+}
+
+.timeline{
+    position:relative;
+    margin:40px 0;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:50%;
+    width:4px;
+    height:100%;
+    background:#0d6efd;
+    transform:translateX(-50%);
+}
+
+.timeline-item{
+    position:relative;
+    margin-bottom:50px;
+}
+
+.timeline-dot{
+    width:20px;
+    height:20px;
+    background:#0d6efd;
+    border-radius:50%;
+    position:absolute;
+    left:50%;
+    top:20px;
+    transform:translateX(-50%);
+}
+
+.timeline-content{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+.progress{
+    height:25px;
+}
+
+.badge-skill{
+    margin:4px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">
+Career Path Roadmap
+</a>
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero text-center">
+<div class="container">
+
+<h1 class="display-4 fw-bold">
+ Career Path Roadmap
+</h1>
+
+<p class="lead">
+Xây dựng lộ trình học tập và phát triển nghề nghiệp
+từ người mới bắt đầu đến chuyên gia.
+</p>
+
+</div>
+</section>
+
+<!-- Progress -->
+<section class="container my-5">
+
+<div class="card roadmap-card">
+<div class="card-body">
+
+<h4>Tiến độ học tập</h4>
+
+<div class="progress mt-3">
+<div class="progress-bar progress-bar-striped progress-bar-animated"
+     style="width:35%">
+    35%
+</div>
+</div>
+
+<p class="mt-3 text-muted">
+Bạn đã hoàn thành 35% lộ trình trở thành AI Engineer.
+</p>
+
+</div>
+</div>
+
+</section>
+
+<!-- Roadmap Timeline -->
+<section class="container pb-5">
+
+<h2 class="text-center mb-5">
+Lộ trình AI Engineer
+</h2>
+
+<div class="timeline">
+
+<!-- Stage 1 -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="row">
+<div class="col-md-5">
+<div class="timeline-content">
+
+<h4> Giai đoạn 1: Foundation</h4>
+
+<p>
+Xây dựng nền tảng lập trình và tư duy logic.
+</p>
+
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- Stage 2 -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="row justify-content-end">
+<div class="col-md-5">
+<div class="timeline-content">
+
+<h4> Giai đoạn 2: Data Skills</h4>
+
+<p>
+Học xử lý dữ liệu và phân tích dữ liệu.
+</p>
+
+
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- Stage 3 -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="row">
+<div class="col-md-5">
+<div class="timeline-content">
+
+<h4> Giai đoạn 3: Machine Learning</h4>
+
+<p>
+Nắm vững các thuật toán học máy.
+</p>
+
+
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- Stage 4 -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="row justify-content-end">
+<div class="col-md-5">
+<div class="timeline-content">
+
+<h4> Giai đoạn 4: Deep Learning</h4>
+
+<p>
+Xây dựng mô hình AI hiện đại.
+</p>
+
+
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- Stage 5 -->
+<div class="timeline-item">
+<div class="timeline-dot"></div>
+
+<div class="row">
+<div class="col-md-5">
+<div class="timeline-content">
+
+<h4> Giai đoạn 5: AI Engineer</h4>
+
+<p>
+Thực hiện dự án thực tế và chuẩn bị việc làm.
+</p>
+
+
+
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- Suggested Courses -->
+<section class="container pb-5">
+
+<h2 class="text-center mb-4">
+📚 Khóa học đề xuất
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card roadmap-card">
+<div class="card-body text-center">
+<h5>Python Fundamentals</h5>
+<p>Học lập trình Python từ cơ bản.</p>
+<button class="btn btn-primary">
+Bắt đầu học
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card roadmap-card">
+<div class="card-body text-center">
+<h5>Machine Learning</h5>
+<p>Thuật toán học máy và dự án thực hành.</p>
+<button class="btn btn-success">
+Bắt đầu học
+</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card roadmap-card">
+<div class="card-body text-center">
+<h5>Deep Learning</h5>
+<p>Xây dựng mô hình AI hiện đại.</p>
+<button class="btn btn-danger">
+Bắt đầu học
+</button>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+© 2025 Career Path Roadmap | AI Career Guidance Platform
+</footer>
+
+</body>
+</html>
+```

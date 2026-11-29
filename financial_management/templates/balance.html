@@ -1,0 +1,99 @@
+
+
+
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3 mb-3">2. Tính toán thu chi &amp; số dư</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card p-3">
+      <div class="text-secondary small">Tổng tiền thu được</div>
+      <div class="h4 text-success mb-0">+{{ '{:,.0f}'.format(total_income) }} đ</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <div class="text-secondary small">Tổng số tiền đã chi tiêu</div>
+      <div class="h4 text-danger mb-0">-{{ '{:,.0f}'.format(total_expense) }} đ</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3">
+      <div class="text-secondary small">Số dư hiện tại</div>
+      <div class="h4 {{ 'text-primary' if current_balance >= 0 else 'text-danger' }} mb-0">
+        {{ '{:,.0f}'.format(current_balance) }} đ
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card p-3 mb-4">
+  <h2 class="h5 mb-3">Thêm giao dịch thu / chi</h2>
+  <form method="post" action="{{ url_for('add_transaction') }}" class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Hạng mục (Thu / Chi)</label>
+      <select name="category_id" class="form-select" required>
+        {% for c in categories %}
+          <option value="{{ c.category_id }}">{{ c.name }} ({{ c.type }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Số tiền (VND)</label>
+      <input type="number" name="amount" min="1000" step="1000" class="form-control" placeholder="500000" required>
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Ngày giao dịch</label>
+      <input type="date" name="date" value="{{ today }}" class="form-control" required>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary">Lưu giao dịch</button>
+    </div>
+  </form>
+</div>
+
+<div class="card p-3">
+  <h2 class="h5 mb-3">Lịch sử giao dịch</h2>
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Ngày</th>
+          <th>Hạng mục</th>
+          <th>Loại</th>
+          <th>Số tiền</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transactions %}
+          <tr>
+            <td>{{ t.date }}</td>
+            <td>{{ t.category_name }}</td>
+            <td>
+              {% if t.kind == 'income' %}
+                <span class="badge text-bg-success">Thu</span>
+              {% else %}
+                <span class="badge text-bg-danger">Chi</span>
+              {% endif %}
+            </td>
+            <td class="{{ 'text-success fw-semibold' if t.kind == 'income' else 'text-danger fw-semibold' }}">
+              {{ '+' if t.kind == 'income' else '-' }}{{ '{:,.0f}'.format(t.amount_limit) }} đ
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('delete_transaction', transaction_id=t.transaction_id) }}" onsubmit="return confirm('Xóa giao dịch này?')">
+                <button class="btn btn-outline-danger btn-sm">Xóa</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="5" class="text-secondary">Chưa có giao dịch nào.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

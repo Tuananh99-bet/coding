@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3 mb-3">1. Thống kê chi tiêu theo nhóm</h1>
+
+<div class="card p-3 mb-4">
+  <form method="get" action="{{ url_for('statistics') }}" class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label">Lọc theo tháng (YYYY-MM) hoặc năm (YYYY)</label>
+      <input type="text" name="period" class="form-control" value="{{ period }}" placeholder="Ví dụ: 2026-11 hoặc 2026 (bỏ trống = tất cả)">
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Thống kê</button>
+      <a href="{{ url_for('statistics') }}" class="btn btn-outline-secondary">Xóa lọc</a>
+    </div>
+  </form>
+</div>
+
+<div class="card p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h5 mb-0">
+      Tổng chi tiêu{% if period %} ({{ period }}){% endif %}:
+      <span class="text-danger">{{ '{:,.0f}'.format(grand_total) }} đ</span>
+    </h2>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Nhóm chi tiêu</th>
+          <th>Số tiền đã chi</th>
+          <th>Tỷ trọng</th>
+          <th style="width: 30%;">Biểu đồ thanh</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in stats %}
+          {% set spent = row.total_spent or 0 %}
+          {% set percent = (spent / grand_total * 100) if grand_total > 0 else 0 %}
+          <tr>
+            <td>{{ row.category_name }}</td>
+            <td>{{ '{:,.0f}'.format(spent) }} đ</td>
+            <td>{{ '{:.1f}'.format(percent) }}%</td>
+            <td>
+              <div class="progress" style="height: 18px;">
+                <div class="progress-bar" role="progressbar" style="width: {{ percent }}%;"></div>
+              </div>
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="4" class="text-secondary">Chưa có dữ liệu chi tiêu.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
